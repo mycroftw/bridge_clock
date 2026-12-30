@@ -90,6 +90,10 @@ Specifics for Linux:
     
 ## Runtime notes:
 
+Select **Settings → Always on top** to keep the clock visible when you
+switch to another window. Clear the check mark to restore normal window
+ordering. This setting lasts for the current session.
+
 1. There are some constants at the top of `clock\utils.py` file.
     - You can set `DEBUG` to `False` if you don't want the random noise being output;
     but if you are submitting a bug, I'd really like the debug output.

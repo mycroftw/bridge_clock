@@ -130,6 +130,13 @@ class BridgeTimer(RoundTimer):  # pylint: disable=too-many-ancestors
         super().__init__(*args, **kwargs)
         self.settings = GameSettings(load_last=True)
 
+        settings_menu = self.frame_menubar.GetMenu(
+            self.frame_menubar.FindMenu("Settings")
+        )
+        on_top = settings_menu.AppendCheckItem(wx.ID_ANY, "Always on top")
+        on_top.Check(bool(self.GetWindowStyleFlag() & wx.STAY_ON_TOP))
+        self.Bind(wx.EVT_MENU, self.on_menu_always_on_top, on_top)
+
         # Add timers.  One every second to run the timer,
         # one every minute to update the wall clock on the statusbar.
         self.statusbar_timer = wx.Timer(self)
@@ -458,6 +465,16 @@ class BridgeTimer(RoundTimer):  # pylint: disable=too-many-ancestors
                 self._update_statusbar()
                 if not self._game_started or restart:  # reset game
                     self._initialize_game()
+        event.Skip()
+
+    def on_menu_always_on_top(self, event) -> None:
+        """Keep the clock above other windows for this session."""
+        style = self.GetWindowStyleFlag()
+        if event.IsChecked():
+            style |= wx.STAY_ON_TOP
+        else:
+            style &= ~wx.STAY_ON_TOP
+        self.SetWindowStyleFlag(style)
         event.Skip()
 
     def on_menu_view_buttons(self, event) -> None:
